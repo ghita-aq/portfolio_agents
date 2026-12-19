@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portfolio Research Team</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <h1>Portfolio Research Team</h1>
+        <p>
+          Upload a portfolio JSON file and ask a question. The FastAPI service
+          coordinates the portfolio reader, web researcher, and report writer.
+        </p>
+      </header>
+
+      <section class="card">
+        <form id="report-form">
+          <label for="portfolio">Portfolio JSON</label>
+          <input id="portfolio" name="portfolio" type="file" accept=".json,application/json" required />
+
+          <label for="question">Question</label>
+          <textarea id="question" name="question" rows="3" required>Review concentration and market risks.</textarea>
+
+          <button id="submit" type="submit">Generate report</button>
+        </form>
+        <p id="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="result" class="card" hidden>
+        <h2>Agent workflow</h2>
+        <p id="agents"></p>
+        <h2>Report</h2>
+        <pre id="report"></pre>
+        <div id="warnings"></div>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

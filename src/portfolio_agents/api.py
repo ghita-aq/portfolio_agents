@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import Depends, FastAPI, File, HTTPException, UploadFile
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
@@ -42,7 +43,6 @@ app = FastAPI(
     version="0.1.0",
     description="LangGraph portfolio research with a FastAPI HTTP interface.",
 )
-
 
 @app.get("/api/health")
 def health() -> dict[str, str]:
@@ -90,3 +90,9 @@ async def create_report(
         search_results=state.get("search_results", []),
         errors=state.get("errors", []),
     )
+
+
+# Mount last so explicit API routes take precedence over the static frontend.
+static_directory = Path(__file__).resolve().parent.parent.parent / "web"
+if static_directory.is_dir():
+    app.mount("/", StaticFiles(directory=static_directory, html=True), name="web")
